@@ -1,5 +1,5 @@
-import { useState } from "react";
-import menuData from "../data/MenuData";
+import { useState, useEffect } from "react";
+import getMenu from "../api/menuApi";
 
 import { useCart } from "../context/UseCart";
 import "../styles/Menu.css";
@@ -10,8 +10,26 @@ function Menu() {
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [selectedDiet, setSelectedDiet] = useState("All");
+    const [menuData, setMenuData] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     const { addToCart, cartCount } = useCart();
+
+    useEffect(() => {
+        async function loadMenu() {
+            try {
+                const data = await getMenu();
+                setMenuData(data);
+            } catch (error) {
+                setError("Unable to load menu. Please try again later.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadMenu();
+    }, []);
 
     const categories = [
         "All",
@@ -70,6 +88,14 @@ function Menu() {
         setSearchTerm("");
         setSelectedCategory("All");
         setSelectedDiet("All");
+    }
+
+    if (loading) {
+        return <p>Loading menu...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
     }
 
     return (
