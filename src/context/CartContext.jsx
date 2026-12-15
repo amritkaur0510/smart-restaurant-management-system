@@ -45,6 +45,9 @@ export function CartProvider({ children }) {
             previousItems.filter((item) => item.id !== id)
         );
     }
+    function clearCart() {
+        setCartItems([]);
+    }
 
     // Count total items
     const cartCount = cartItems.reduce(
@@ -65,6 +68,7 @@ export function CartProvider({ children }) {
                 addToCart,
                 updateQuantity,
                 removeFromCart,
+                clearCart,
                 cartCount,
                 subtotal
             }}
