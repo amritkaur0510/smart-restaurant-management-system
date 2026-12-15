@@ -1,4 +1,3 @@
-
 import "../styles/Home.css";
 import heroImage from "../assets/Hero_Image.png";
 import PopularDishes from "../components/PopularDishes";
