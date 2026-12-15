@@ -1,9 +1,9 @@
-import { useState } from "react";
-import ordersData from "../data/OrderData";
-import menuData from "../data/MenuData";
-
-import "../styles/Order.css"
+import { useState, useEffect } from "react";
+import "../styles/Order.css";
 import { useCart } from "../context/UseCart";
+import { getMyOrders, getOrderDetails, updateOrder } from "../api/orderApi";
+import getMenu from "../api/menuApi";
+
 
 
 function Orders() {
@@ -14,15 +14,65 @@ function Orders() {
     const [orderId, setOrderId] = useState("");
     const [trackedOrder, setTrackedOrder] = useState(null);
     const [trackMessage, setTrackMessage] = useState("");
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [editingOrder, setEditingOrder] = useState(null);
+    const [editedItems, setEditedItems] = useState([]);
+    const [updating, setUpdating] = useState(false);
+    const [orderMessage, setOrderMessage] = useState("");
+    const [menuItems, setMenuItems] = useState([]);
 
     const { addToCart } = useCart();
 
 
-    // Filter orders according to selected tab
-    const filteredOrders = ordersData.filter((order) => {
+    useEffect(() => {
+        async function loadOrders() {
+            try {
+                const data = await getMyOrders();
 
+                const detailedOrders = await Promise.all(
+                    data.map((order) => getOrderDetails(order.order_id))
+                );
+
+                const formattedOrders = detailedOrders.map((order) => {
+                    const subtotal = Number(order.total_amount);
+                    const tax = subtotal * 0.05;
+
+                    return {
+                        id: String(order.order_id),
+                        date: order.created_at,
+                        status: order.order_status.charAt(0).toUpperCase() +
+                            order.order_status.slice(1),
+                        items: order.items.map((item) => ({
+                            item_id: item.item_id,
+                            name: item.name,
+                            quantity: item.quantity,
+                            price: Number(item.unit_price)
+                        })),
+                        subtotal: subtotal,
+                        tax: tax,
+                        total: subtotal + tax
+                    };
+                });
+
+                setOrders(formattedOrders);
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadOrders();
+    }, []);
+
+
+
+    // Filter orders according to selected tab
+    const filteredOrders = orders.filter((order) => {
         if (selectedTab === "Ongoing") {
-            return ["Pending", "Preparing"].includes(order.status);
+           return ["Pending", "Preparing", "Ready"].includes(order.status);
         }
 
         if (selectedTab === "Completed") {
@@ -49,17 +99,17 @@ function Orders() {
 
 
     // Calculate order summary
-    const totalOrders = ordersData.length;
+    const totalOrders = orders.length;
 
-    const ongoingOrders = ordersData.filter(
+    const ongoingOrders = orders.filter(
         (order) => ["Pending", "Preparing"].includes(order.status)
     ).length;
 
-    const completedOrders = ordersData.filter(
+    const completedOrders = orders.filter(
         (order) => order.status === "Delivered"
     ).length;
 
-    const cancelledOrders = ordersData.filter(
+    const cancelledOrders = orders.filter(
         (order) => order.status === "Cancelled"
     ).length;
 
@@ -91,14 +141,141 @@ function Orders() {
         }
     }
 
+    // Start editing an existing order
+    async function handleEditOrder(order) {
+        try {
+            const availableMenu = await getMenu();
+
+            setMenuItems(availableMenu);
+            setEditingOrder(order.id);
+            setEditedItems(order.items.map((item) => ({ ...item })));
+            setOrderMessage("");
+        } catch (error) {
+            setOrderMessage("Unable to load menu items.");
+        }
+    }
+
+    // Increase or decrease item quantity
+    function handleEditQuantity(itemId, amount) {
+        setEditedItems((previousItems) =>
+            previousItems.map((item) =>
+                item.item_id === itemId
+                    ? {
+                        ...item,
+                        quantity: Math.max(1, item.quantity + amount)
+                    }
+                    : item
+            )
+        );
+    }
+
+    // Remove an item while editing
+    function handleRemoveEditedItem(itemId) {
+        setEditedItems((previousItems) =>
+            previousItems.filter((item) => item.item_id !== itemId)
+        );
+    }
+
+    function handleAddItem(itemId) {
+        const selectedItem = menuItems.find(
+            (item) => Number(item.id) === Number(itemId)
+        );
+
+        if (!selectedItem) return;
+
+        setEditedItems((previousItems) => {
+            const existingItem = previousItems.find(
+                (item) => Number(item.item_id) === Number(selectedItem.id)
+            );
+
+            if (existingItem) {
+                return previousItems.map((item) =>
+                    Number(item.item_id) === Number(selectedItem.id)
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item
+                );
+            }
+
+            return [
+                ...previousItems,
+                {
+                    item_id: selectedItem.id,
+                    name: selectedItem.name,
+                    quantity: 1,
+                    price: selectedItem.price
+                }
+            ];
+        });
+    }
+
+    // Save changes to an existing order
+    async function handleSaveOrder(order) {
+        if (editedItems.length === 0) {
+            setOrderMessage("An order must contain at least one item.");
+            return;
+        }
+
+        try {
+            setUpdating(true);
+            setOrderMessage("");
+
+            await updateOrder(order.id, {
+                items: editedItems.map((item) => ({
+                    item_id: item.item_id,
+                    quantity: item.quantity
+                }))
+            });
+
+            // Fetch the updated order from the backend
+            const updatedOrder = await getOrderDetails(order.id);
+
+            const subtotal = Number(updatedOrder.total_amount);
+            const tax = subtotal * 0.05;
+
+            const formattedOrder = {
+                id: String(updatedOrder.order_id),
+                date: updatedOrder.created_at,
+                status: updatedOrder.order_status.charAt(0).toUpperCase() +
+                    updatedOrder.order_status.slice(1),
+                items: updatedOrder.items.map((item) => ({
+                    item_id: item.item_id,
+                    name: item.name,
+                    quantity: item.quantity,
+                    price: Number(item.unit_price)
+                })),
+                subtotal,
+                tax,
+                total: subtotal + tax
+            };
+
+            // Update the order displayed on the page
+            setOrders((previousOrders) =>
+                previousOrders.map((item) =>
+                    item.id === order.id ? formattedOrder : item
+                )
+            );
+
+            setEditingOrder(null);
+            setOrderMessage(`Order #${order.id} updated successfully!`);
+
+        } catch (error) {
+            setOrderMessage(error.message);
+        } finally {
+            setUpdating(false);
+        }
+    }
 
     // Add previous order items to cart
-    function handleOrderAgain(order) {
+async function handleOrderAgain(order) {
+    try {
+        const availableMenu = await getMenu();
+
+        console.log("Available menu items:", availableMenu);
+        console.log("Previous order items:", order.items);
 
         order.items.forEach((orderedItem) => {
-
-            const dish = menuData.find(
-                (menuItem) => menuItem.name === orderedItem.name
+            const dish = availableMenu.find(
+                (menuItem) => Number(menuItem.id) === Number(orderedItem.item_id)
             );
 
             if (dish) {
@@ -106,15 +283,19 @@ function Orders() {
                     addToCart(dish);
                 }
             }
-
         });
+
+    } catch (error) {
+        alert("Unable to add previous order items to cart.");
     }
+}
+
 
 
     // Search for an order
     function handleTrackOrder() {
 
-        const foundOrder = ordersData.find(
+        const foundOrder = orders.find(
             (order) => order.id.toLowerCase() === orderId.trim().toLowerCase()
         );
 
@@ -195,8 +376,11 @@ function Orders() {
                     {/* Order Cards */}
                     <div className="ordersList">
 
-                        {sortedOrders.length > 0 ? (
-
+                        {loading ? (
+                            <p>Loading your orders...</p>
+                        ) : error ? (
+                            <p>{error}</p>
+                        ) : sortedOrders.length > 0 ? (
                             sortedOrders.map((order) => (
 
                                 <article className="orderCard" key={order.id}>
@@ -308,45 +492,109 @@ function Orders() {
                                     </div>
 
 
+
                                     {/* Expanded Order Details */}
                                     {selectedOrder === order.id && (
-
                                         <div className="expandedOrderDetails">
-
                                             <h3>Order Details</h3>
 
-                                            {order.items.map((item, index) => (
+                                            {editingOrder === order.id ? (
+                                                <>
+                                                    {/* Add a new dish */}
+                                                    <div className="addItemControl">
+                                                        <select
+                                                            value=""
+                                                            onChange={(event) => handleAddItem(event.target.value)}
+                                                        >
+                                                            <option value="" disabled>
+                                                                Select a dish to add
+                                                            </option>
 
-                                                <div className="detailItem" key={index}>
-                                                    <span>
-                                                        {item.name} × {item.quantity}
-                                                    </span>
+                                                            {menuItems.map((item) => (
+                                                                <option key={item.id} value={item.id}>
+                                                                    {item.name} - ${Number(item.price).toFixed(2)}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
 
-                                                    <span>
-                                                        ${(item.price * item.quantity).toFixed(2)}
-                                                    </span>
-                                                </div>
+                                                    {editedItems.map((item) => (
+                                                        <div className="detailItem" key={item.item_id}>
+                                                            <span>{item.name}</span>
 
-                                            ))}
+                                                            <div className="quantityControl">
+                                                                <button onClick={() => handleEditQuantity(item.item_id, -1)}>
+                                                                    -
+                                                                </button>
 
-                                            <div className="detailItem">
-                                                <span>Subtotal</span>
-                                                <span>${order.subtotal.toFixed(2)}</span>
-                                            </div>
+                                                                <span>{item.quantity}</span>
 
-                                            <div className="detailItem">
-                                                <span>GST (5%)</span>
-                                                <span>${order.tax.toFixed(2)}</span>
-                                            </div>
+                                                                <button onClick={() => handleEditQuantity(item.item_id, 1)}>
+                                                                    +
+                                                                </button>
 
-                                            <div className="detailTotal">
-                                                <span>Total</span>
-                                                <strong>${order.total.toFixed(2)}</strong>
-                                            </div>
+                                                                <button onClick={() => handleRemoveEditedItem(item.item_id)}>
+                                                                    Remove
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    ))}
 
+                                                    <button
+                                                        onClick={() => handleSaveOrder(order)}
+                                                        disabled={updating}
+                                                    >
+                                                        {updating ? "Saving..." : "Save Changes"}
+                                                    </button>
+
+                                                    <button
+                                                        onClick={() => {
+                                                            setEditingOrder(null);
+                                                            setEditedItems([]);
+                                                            setOrderMessage("");
+                                                        }}
+                                                        disabled={updating}
+                                                    >
+                                                        Cancel
+                                                    </button>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    {order.items.map((item) => (
+                                                        <div className="detailItem" key={item.item_id}>
+                                                            <span>{item.name} x {item.quantity}</span>
+                                                            <span>${(item.price * item.quantity).toFixed(2)}</span>
+                                                        </div>
+                                                    ))}
+
+                                                    <div className="detailItem">
+                                                        <span>Subtotal</span>
+                                                        <span>${order.subtotal.toFixed(2)}</span>
+                                                    </div>
+
+                                                    <div className="detailItem">
+                                                        <span>GST (5%)</span>
+                                                        <span>${order.tax.toFixed(2)}</span>
+                                                    </div>
+
+                                                    <div className="detailTotal">
+                                                        <span>Total</span>
+                                                        <strong>${order.total.toFixed(2)}</strong>
+                                                    </div>
+
+                                                    {order.status === "Pending" && (
+                                                        <button onClick={() => handleEditOrder(order)}>
+                                                            Edit Order
+                                                        </button>
+                                                    )}
+                                                </>
+                                            )}
+
+                                            {orderMessage && <p>{orderMessage}</p>}
                                         </div>
-
                                     )}
+
+
 
                                 </article>
 
