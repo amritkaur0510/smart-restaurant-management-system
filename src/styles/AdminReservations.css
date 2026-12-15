@@ -1,0 +1,344 @@
+
+.adminReservationsPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+    box-sizing: border-box;
+}
+
+.adminReservationsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.adminReservationsHeader h1 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: #34382E;
+    margin: 0;
+}
+
+.adminReservationsHeader button,
+.adminReservationActions button {
+    border: none;
+    background-color: #34382E;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.adminReservationsHeader button:hover,
+.adminReservationActions button:hover {
+    background-color: #505647;
+}
+
+.reservationMessage {
+    color: #34382E;
+    margin-bottom: 1.5rem;
+}
+
+.adminReservationsList {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.adminReservationCard {
+    background-color: #FFFFFF;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.adminReservationTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid #E8E5DE;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.adminReservationTop h2 {
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    color: #34382E;
+    margin: 0;
+}
+
+.reservationStatus {
+    text-transform: capitalize;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.reservationStatus.pending {
+    background-color: #F8EED5;
+    color: #8A641D;
+}
+
+.reservationStatus.confirmed {
+    background-color: #E2EDE2;
+    color: #426447;
+}
+
+.reservationStatus.cancelled {
+    background-color: #F3E2DF;
+    color: #944C42;
+}
+
+.adminReservationDetails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 2rem;
+}
+
+.adminReservationDetails p {
+    color: #55584F;
+    margin: 0.4rem 0;
+    font-size: 0.95rem;
+}
+
+.adminReservationDetails strong {
+    color: #34382E;
+}
+
+.adminReservationActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid #E8E5DE;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+}
+
+.adminReservationActions label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #34382E;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.adminReservationActions select {
+    padding: 0.65rem;
+    border: 1px solid #D8D5CC;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #34382E;
+    font-size: 0.9rem;
+}
+
+.adminReservationActions .cancelReservationButton {
+    background-color: #8B4940;
+}
+
+.adminReservationActions .cancelReservationButton:hover {
+    background-color: #713A33;
+}
+
+/* EDIT RESERVATION MODAL */
+
+.editReservationOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(30, 32, 27, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.editReservationModal {
+    width: 100%;
+    max-width: 550px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    animation: modalAppear 0.2s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.editReservationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.75rem 2rem;
+    background-color: #F8F6F1;
+    border-bottom: 1px solid #E8E5DE;
+}
+
+.editReservationHeader span {
+    display: block;
+    color: #8B7254;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.6rem;
+}
+
+.editReservationHeader h2 {
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    color: #34382E;
+    margin: 0;
+}
+
+.editReservationHeader p {
+    color: #77796F;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+}
+
+.closeEditModal {
+    border: none;
+    background: transparent;
+    color: #686B61;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.closeEditModal:hover {
+    color: #34382E;
+}
+
+.editReservationBody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.editReservationField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.editReservationField label {
+    color: #34382E;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.editReservationField input,
+.editReservationField select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem;
+    border: 1px solid #D8D5CC;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #34382E;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.editReservationField input:focus,
+.editReservationField select:focus {
+    border-color: #8B7254;
+    box-shadow: 0 0 0 2px rgba(139, 114, 84, 0.12);
+}
+
+.editReservationFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.25rem 2rem;
+    border-top: 1px solid #E8E5DE;
+    background-color: #FCFBF9;
+}
+
+.editReservationFooter button {
+    padding: 0.8rem 1.3rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editModalCancel {
+    border: 1px solid #D8D5CC;
+    background-color: #FFFFFF;
+    color: #55584F;
+}
+
+.editModalCancel:hover {
+    background-color: #F1EFE9;
+}
+
+.editModalSave {
+    border: none;
+    background-color: #34382E;
+    color: #FFFFFF;
+}
+
+.editModalSave:hover {
+    background-color: #505647;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    .adminReservationsPage {
+        padding: 2rem 5%;
+    }
+
+    .adminReservationsHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adminReservationDetails {
+        grid-template-columns: 1fr;
+    }
+
+    .adminReservationActions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adminReservationActions label {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .editReservationBody {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .editReservationHeader {
+        padding: 1.5rem;
+    }
+
+    .editReservationFooter {
+        padding: 1rem 1.5rem;
+    }
+}
