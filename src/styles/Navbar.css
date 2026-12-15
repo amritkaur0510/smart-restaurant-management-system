@@ -179,3 +179,44 @@
     }
 
 }
+
+
+.welcomeUser {
+    color: #292824;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 18px;
+    letter-spacing: 0.3px;
+}
+
+.logoutButton {
+    background: transparent;
+    border: 1px solid #292824;
+    color: #292824;
+    padding: 8px 15px;
+    margin-left: 15px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+    background-color: #292824;
+    color: #FFF9EF;
+    border-color: #292824;
+}
+
+.homeNavBar .welcomeUser {
+    color: #FFF9EF;
+}
+
+.homeNavBar .logoutButton {
+    border-color: rgba(248, 246, 241, 0.5);
+    color: #F8F6F1;
+}
+
+.homeNavBar .logoutButton:hover {
+    background-color: #F8F6F1;
+    color: #29231F;
+}
