@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import reservationImage from "../assets/reservation.jpeg";
 import "../styles/Reservations.css";
+import { createReservation, getMyReservations, cancelReservation } from "../api/ReservationApi";
 
 function Reservations() {
 
@@ -19,6 +20,40 @@ function Reservations() {
     const [reservations, setReservations] = useState([]);
     const [confirmedReservation, setConfirmedReservation] = useState(null);
 
+    function formatReservation(reservation) {
+        return {
+            id: reservation.reservation_id,
+            name: "Your reservation",
+            date: reservation.reservation_date,
+            time: reservation.reservation_time,
+            guests: reservation.guest_count,
+            location: reservation.table_number
+                ? `Table ${reservation.table_number}`
+                : "Assigned table",
+            status: reservation.status
+        };
+    }
+
+
+    useEffect(() => {
+        async function loadReservations() {
+            try {
+                const data = await getMyReservations();
+                setReservations(
+                    data
+                        .filter((reservation) => reservation.status !== "cancelled")
+                        .map(formatReservation)
+                );
+            } catch (error) {
+                console.error("Failed to load reservations:", error);
+            }
+        }
+
+        loadReservations();
+    }, []);
+
+
+
     // Update form values
     function handleChange(e) {
         const { name, value } = e.target;
@@ -32,28 +67,76 @@ function Reservations() {
     }
 
     // Submit reservation
-    function handleSubmit(e) {
+
+    async function handleSubmit(e) {
         e.preventDefault();
 
-        const newReservation = {
-            id: Date.now(),
-            ...formData,
-            status: "Confirmed"
-        };
+        try {
+            const reservationData = {
+                reservation_date: formData.date,
+                reservation_time: formData.time,
+                guest_count: Number(formData.guests),
+                duration_minutes: 120,
+                reservation_type: "Regular"
+            };
 
-        setReservations([...reservations, newReservation]);
-        setConfirmedReservation(newReservation);
-        setFormData(initialForm);
+            const data = await createReservation(reservationData);
+
+            const newReservation = {
+                id: data.reservation_id,
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                date: formData.date,
+                time: formData.time,
+                guests: formData.guests,
+                location: formData.location,
+                notes: formData.notes,
+                status: "Confirmed"
+            };
+
+            setConfirmedReservation(newReservation);
+
+            const updatedReservations = await getMyReservations();
+            setReservations(
+                updatedReservations
+                    .filter((reservation) => reservation.status !== "cancelled")
+                    .map(formatReservation)
+            );
+            setFormData(initialForm);
+
+        } catch (error) {
+            alert(error.message);
+        }
     }
 
+
     // Cancel reservation
-    function handleCancel(id) {
-        setReservations(
-            reservations.filter((reservation) => reservation.id !== id)
+    async function handleCancel(id) {
+
+        const confirmCancel = window.confirm(
+            "Are you sure you want to cancel this reservation?"
         );
 
-        if (confirmedReservation && confirmedReservation.id === id) {
-            setConfirmedReservation(null);
+        if (!confirmCancel) {
+            return;
+        }
+
+        try {
+            await cancelReservation(id);
+
+            setReservations(
+                reservations.filter((reservation) => reservation.id !== id)
+            );
+
+            if (confirmedReservation && confirmedReservation.id === id) {
+                setConfirmedReservation(null);
+            }
+
+            alert("Your reservation has been cancelled successfully.");
+
+        } catch (error) {
+            alert(error.message);
         }
     }
 
@@ -170,15 +253,15 @@ function Reservations() {
                                     required
                                 >
                                     <option value="">Select a time</option>
-                                    <option value="11:00 AM">11:00 AM</option>
-                                    <option value="12:00 PM">12:00 PM</option>
-                                    <option value="1:00 PM">1:00 PM</option>
-                                    <option value="2:00 PM">2:00 PM</option>
-                                    <option value="5:00 PM">5:00 PM</option>
-                                    <option value="6:00 PM">6:00 PM</option>
-                                    <option value="7:00 PM">7:00 PM</option>
-                                    <option value="8:00 PM">8:00 PM</option>
-                                    <option value="9:00 PM">9:00 PM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="21:00">9:00 PM</option>
                                 </select>
                             </div>
 
