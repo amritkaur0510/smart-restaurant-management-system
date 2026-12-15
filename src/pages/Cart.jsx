@@ -1,10 +1,16 @@
 import { Link } from "react-router";
 import { useCart } from "../context/UseCart";
 import "../styles/Cart.css";
+import { useState } from "react";
+import { createOrder } from "../api/orderApi";
 
 function Cart() {
 
-    const {cartItems, updateQuantity,removeFromCart,subtotal } = useCart();
+
+    const [orderType, setOrderType] = useState("pickup");
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState("");
+    const { cartItems, updateQuantity, removeFromCart, subtotal, clearCart } = useCart();
 
     // Calculate GST and final total
     const taxRate = 0.05;
@@ -13,13 +19,46 @@ function Cart() {
 
     // Calculate total quantity of items
     const cartCount = cartItems.reduce(
-        (total, item) => total + item.quantity,0
+        (total, item) => total + item.quantity, 0
     );
+
+
+    async function handlePlaceOrder() {
+        try {
+            setLoading(true);
+            setMessage("");
+
+            const orderData = {
+                order_type: orderType,
+                items: cartItems.map((item) => ({
+                    item_id: item.id,
+                    quantity: item.quantity
+                }))
+            };
+
+            const result = await createOrder(orderData);
+
+            clearCart();
+
+            setMessage(`Order #${result.order_id} placed successfully!`);
+
+        } catch (error) {
+            setMessage(error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
 
     return (
         <main className="cartPage">
 
             <section className="cartContainer">
+                {message && (
+                    <p className="orderMessage">
+                        {message}
+                    </p>
+                )}
 
                 {/* Cart Heading */}
                 <div className="cartHeading">
@@ -136,9 +175,34 @@ function Cart() {
                             </div>
 
                             <p className="summaryNote">
-                                Delivery charges, if applicable, will be
-                                calculated at checkout.
+                                Delivery is simulated for this project.
                             </p>
+
+                            <div className="orderTypeSelection">
+
+                                <h3>Order Type</h3>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        value="pickup"
+                                        checked={orderType === "pickup"}
+                                        onChange={(e) => setOrderType(e.target.value)}
+                                    />
+                                    Pickup
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        value="delivery"
+                                        checked={orderType === "delivery"}
+                                        onChange={(e) => setOrderType(e.target.value)}
+                                    />
+                                    Delivery
+                                </label>
+
+                            </div>
 
                         </div>
 
@@ -153,10 +217,10 @@ function Cart() {
 
                             <button
                                 className="checkoutButton"
-                                disabled
-                                title="Checkout page will be added next"
+                                onClick={handlePlaceOrder}
+                                disabled={loading || cartItems.length === 0}
                             >
-                                Proceed to Checkout
+                                {loading ? "Placing Order..." : "Place Order"}
                                 <i className="bi bi-arrow-right"></i>
                             </button>
 
