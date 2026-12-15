@@ -1,0 +1,151 @@
+
+.adminOrdersPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+}
+
+.adminOrdersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.adminOrdersHeader h1 {
+    font-family: Georgia, serif;
+    color: #292820;
+    margin-bottom: 0.5rem;
+}
+
+.adminOrdersHeader p {
+    color: #777;
+}
+
+.refreshOrdersButton {
+    padding: 0.75rem 1.2rem;
+    border: none;
+    background-color: #34382E;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.adminOrdersList {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.adminOrderCard {
+    background-color: white;
+    padding: 1.5rem;
+    border: 1px solid #e8e5dd;
+    border-radius: 8px;
+}
+
+.adminOrderTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.adminOrderTop h3 {
+    margin: 0 0 0.4rem;
+    color: #292820;
+}
+
+.adminOrderTop p {
+    margin: 0;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.adminOrderStatus {
+    padding: 0.4rem 0.8rem;
+    background-color: #eee;
+    border-radius: 20px;
+    text-transform: capitalize;
+    font-size: 0.85rem;
+}
+
+.adminOrderStatus.pending {
+    background-color: #fff1d6;
+}
+
+.adminOrderStatus.preparing {
+    background-color: #e8edfa;
+}
+
+.adminOrderStatus.ready {
+    background-color: #e1eee2;
+}
+
+.adminOrderStatus.delivered {
+    background-color: #dcebe5;
+}
+
+.adminOrderStatus.cancelled {
+    background-color: #f5e1df;
+}
+
+.adminOrderInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 1rem 0;
+}
+
+.adminOrderItems {
+    padding: 1rem 0;
+    border-top: 1px solid #eee;
+}
+
+.adminOrderItems h4 {
+    margin-top: 0;
+}
+
+.adminOrderItems p {
+    color: #666;
+    margin: 0.5rem 0;
+}
+
+.adminOrderActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+.adminOrderActions select {
+    padding: 0.65rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+}
+
+.adminOrdersMessage {
+    color: #555;
+    margin: 1rem 0;
+}
+
+@media (max-width: 600px) {
+    .adminOrdersHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adminOrderInfo {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .adminOrderActions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
