@@ -1,0 +1,261 @@
+
+.adminEventsPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+    box-sizing: border-box;
+}
+
+.adminEventsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.adminEventsHeader h1 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: #34382E;
+    margin: 0;
+}
+
+.adminEventsHeader button,
+.adminEventActions button {
+    border: none;
+    background-color: #34382E;
+    color: white;
+    padding: 0.75rem 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.adminEventsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.adminEventCard {
+    background-color: white;
+    border: 1px solid #E8E4DA;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.adminEventTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.adminEventTop h2 {
+    font-family: Georgia, serif;
+    color: #34382E;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.adminEventStatus {
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    background-color: #F0EEE8;
+    color: #655E50;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.adminEventStatus.approved {
+    background-color: #E8EEE5;
+    color: #52664B;
+}
+
+.adminEventStatus.cancelled {
+    background-color: #F3E8E5;
+    color: #985C50;
+}
+
+.adminEventDetails p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.65rem 0;
+    overflow-wrap: anywhere;
+}
+
+.adminEventDetails strong {
+    color: #45483E;
+}
+
+.adminEventActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #EEECE6;
+}
+
+.adminEventActions label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.adminEventActions select {
+    padding: 0.6rem;
+    border: 1px solid #DEDAD0;
+    border-radius: 5px;
+    background-color: white;
+}
+
+.adminEventActions .adminEventCancelButton {
+    background-color: #EDEAE3;
+    color: #554E45;
+}
+
+.adminEventOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(30, 32, 27, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.adminEventModal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.adminEventModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-bottom: 1px solid #EEECE6;
+}
+
+.adminEventModalHeader span {
+    color: #8A806D;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+}
+
+.adminEventModalHeader h2 {
+    font-family: Georgia, serif;
+    color: #34382E;
+    margin: 0.5rem 0;
+}
+
+.adminEventModalHeader p {
+    color: #888;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.adminEventClose {
+    border: none;
+    background: none;
+    color: #777;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.adminEventModalBody {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.adminEventModalBody label {
+    color: #45483E;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0.7rem 0 0.4rem;
+}
+
+.adminEventModalBody input,
+.adminEventModalBody select,
+.adminEventModalBody textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid #DEDAD0;
+    border-radius: 5px;
+    background: white;
+    color: #34382E;
+    font: inherit;
+}
+
+.adminEventModalBody textarea {
+    resize: vertical;
+}
+
+.adminEventModalFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #EEECE6;
+}
+
+.adminEventModalFooter button {
+    border: none;
+    border-radius: 5px;
+    padding: 0.75rem 1.2rem;
+    cursor: pointer;
+}
+
+.adminEventModalCancel {
+    background-color: #EDEAE3;
+    color: #554E45;
+}
+
+.adminEventModalSave {
+    background-color: #34382E;
+    color: white;
+}
+
+.adminEventMessage {
+    color: #655E50;
+    margin-bottom: 1.5rem;
+}
+
+.adminEventsLoading {
+    padding: 2rem;
+    color: #777;
+}
+
+@media (max-width: 850px) {
+    .adminEventsList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .adminEventsPage {
+        padding: 2rem 5%;
+    }
+
+    .adminEventsHeader {
+        align-items: flex-start;
+    }
+
+    .adminEventActions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
