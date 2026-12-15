@@ -1,0 +1,229 @@
+
+.eventsPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+    box-sizing: border-box;
+}
+
+.eventsHeader {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+}
+
+.eventsHeader span {
+    color: #8A806D;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.eventsHeader h1 {
+    font-family: Georgia, serif;
+    color: #34382E;
+    font-size: 2.5rem;
+    margin: 0.7rem 0;
+}
+
+.eventsHeader p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.eventsLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: auto;
+    align-items: start;
+}
+
+.eventFormSection,
+.myEventsSection {
+    background-color: #fff;
+    border: 1px solid #E8E4DA;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.eventFormSection h2,
+.myEventsSection h2 {
+    font-family: Georgia, serif;
+    color: #34382E;
+    font-size: 1.5rem;
+    margin: 0 0 0.7rem;
+}
+
+.eventFormSection > p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.eventFormSection form {
+    display: flex;
+    flex-direction: column;
+}
+
+.eventFormSection label {
+    color: #45483E;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+}
+
+.eventFormSection input,
+.eventFormSection select,
+.eventFormSection textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem;
+    border: 1px solid #DEDAD0;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #34382E;
+    font: inherit;
+    outline: none;
+}
+
+.eventFormSection input:focus,
+.eventFormSection select:focus,
+.eventFormSection textarea:focus {
+    border-color: #777A67;
+}
+
+.eventFormSection textarea {
+    resize: vertical;
+}
+
+.eventFormActions,
+.myEventActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.eventFormActions button,
+.myEventActions button {
+    border: none;
+    background-color: #34382E;
+    color: white;
+    padding: 0.75rem 1.1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.eventFormActions button:hover,
+.myEventActions button:hover {
+    background-color: #515647;
+}
+
+.eventFormActions .eventCancelEdit,
+.myEventActions .eventDeleteButton {
+    background-color: #EDEAE3;
+    color: #554E45;
+}
+
+.myEventsSection h2 {
+    margin-bottom: 1.5rem;
+}
+
+.myEventsList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.myEventCard {
+    border: 1px solid #E8E4DA;
+    border-radius: 6px;
+    padding: 1.25rem;
+}
+
+.myEventTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.myEventTop h3 {
+    color: #34382E;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.myEventCard p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.5rem 0;
+    overflow-wrap: anywhere;
+}
+
+.myEventCard strong {
+    color: #45483E;
+}
+
+.eventStatus {
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    background-color: #F0EEE8;
+    color: #655E50;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.eventStatus.approved {
+    background-color: #E8EEE5;
+    color: #52664B;
+}
+
+.eventStatus.cancelled {
+    background-color: #F3E8E5;
+    color: #985C50;
+}
+
+.noEvents,
+.eventsLoading {
+    color: #888;
+    padding: 1rem 0;
+}
+
+.eventMessage {
+    background-color: #F0EEE8;
+    color: #55594A;
+    padding: 0.8rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 850px) {
+    .eventsLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .eventsPage {
+        padding: 2rem 5%;
+    }
+
+    .eventFormSection,
+    .myEventsSection {
+        padding: 1.25rem;
+    }
+
+    .eventsHeader h1 {
+        font-size: 2rem;
+    }
+}
