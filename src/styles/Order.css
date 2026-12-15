@@ -349,6 +349,104 @@
 }
 
 
+/* ORDER EDITING CONTROLS */
+
+.quantityControl {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.quantityControl button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid #E5DED4;
+    border-radius: 0.4rem;
+    background-color: #FFFEFA;
+    color: #A8754E;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quantityControl button:hover {
+    border-color: #A8754E;
+    background-color: #F3EAE1;
+}
+
+.quantityControl span {
+    min-width: 1.2rem;
+    color: #292824;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.quantityControl button:last-child {
+    margin-left: 0.4rem;
+    padding: 0 0.8rem;
+    color: #B34E43;
+}
+
+.quantityControl button:last-child:hover {
+    border-color: #B34E43;
+    background-color: #F9E6E3;
+}
+
+
+/* EDIT ORDER BUTTONS */
+
+.expandedOrderDetails > button {
+    margin: 1rem 0.6rem 0 0;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid #A8754E;
+    border-radius: 0.45rem;
+    background-color: #A8754E;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.expandedOrderDetails > button:hover {
+    border-color: #875D3F;
+    background-color: #875D3F;
+}
+
+.expandedOrderDetails > button:nth-of-type(2) {
+    border-color: #E5DED4;
+    background-color: transparent;
+    color: #625C54;
+}
+
+.expandedOrderDetails > button:nth-of-type(2):hover {
+    background-color: #F3EAE1;
+    color: #292824;
+}
+
+.expandedOrderDetails > button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ORDER UPDATE MESSAGE */
+
+.expandedOrderDetails > p {
+    margin: 1rem 0 0;
+    color: #438344;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+
 /* EMPTY ORDERS */
 
 .noOrders {
