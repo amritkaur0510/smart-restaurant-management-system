@@ -1,0 +1,172 @@
+
+.adminDashboardPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+    box-sizing: border-box;
+}
+
+.adminDashboardHeader {
+    margin-bottom: 2.5rem;
+}
+
+.adminDashboardHeader span {
+    color: #8A806D;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.adminDashboardHeader h1 {
+    font-family: Georgia, serif;
+    font-size: 2.3rem;
+    color: #34382E;
+    margin: 0.5rem 0;
+}
+
+.adminDashboardHeader p {
+    color: #777;
+    margin: 0;
+}
+
+.dashboardStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.dashboardStatCard {
+    background-color: #fff;
+    padding: 1.75rem;
+    border: 1px solid #E8E4DA;
+    border-radius: 8px;
+}
+
+.dashboardStatCard span {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.dashboardStatCard h2 {
+    color: #34382E;
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    margin: 0.8rem 0 0.3rem;
+}
+
+.dashboardStatCard p {
+    color: #999;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.dashboardSections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.dashboardSection {
+    background-color: #fff;
+    border: 1px solid #E8E4DA;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.dashboardSectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.dashboardSectionHeader h2 {
+    font-family: Georgia, serif;
+    color: #34382E;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.dashboardSectionHeader a {
+    color: #77705E;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.dashboardSectionHeader a:hover {
+    text-decoration: underline;
+}
+
+.dashboardTableRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid #EEECE6;
+}
+
+.dashboardTableRow > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.dashboardTableRow strong {
+    color: #34382E;
+    font-size: 0.9rem;
+}
+
+.dashboardTableRow span {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.dashboardStatus {
+    text-transform: capitalize;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    background-color: #F0EEE8;
+    color: #5D594D !important;
+    white-space: nowrap;
+}
+
+.dashboardStatus.delivered,
+.dashboardStatus.confirmed {
+    background-color: #E8EEE5;
+    color: #52664B !important;
+}
+
+.dashboardStatus.cancelled {
+    background-color: #F3E8E5;
+    color: #985C50 !important;
+}
+
+.dashboardEmpty,
+.dashboardLoading {
+    color: #888;
+    padding: 1rem 0;
+}
+
+.dashboardMessage {
+    color: #985C50;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 800px) {
+    .dashboardSections {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboardStats {
+        grid-template-columns: 1fr;
+    }
+
+    .adminDashboardPage {
+        padding: 2rem 5%;
+    }
+}
