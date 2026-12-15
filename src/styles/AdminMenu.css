@@ -1,0 +1,212 @@
+
+.adminMenuPage {
+    min-height: 100vh;
+    padding: 3rem 5%;
+    background-color: #F8F6F1;
+}
+
+.adminMenuHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.adminMenuHeader h1 {
+    font-family: Georgia, serif;
+    color: #292820;
+    margin-bottom: 0.5rem;
+}
+
+.adminMenuHeader p {
+    color: #777;
+}
+
+.adminMenuHeader button,
+.adminMenuFormButtons button {
+    padding: 0.75rem 1.2rem;
+    border: none;
+    background-color: #34382E;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.adminMenuHeader button:hover,
+.adminMenuFormButtons button:hover {
+    background-color: #4b5142;
+}
+
+.adminMenuMessage {
+    color: #555;
+    margin: 1rem 0;
+}
+
+.adminMenuForm {
+    background-color: white;
+    padding: 1.5rem;
+    border: 1px solid #e8e5dd;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.adminMenuForm h2 {
+    font-family: Georgia, serif;
+    color: #292820;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.adminMenuFormGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.adminMenuFormGrid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #444;
+    font-size: 0.9rem;
+}
+
+.adminMenuFormGrid input,
+.adminMenuFormGrid textarea,
+.adminMenuFormGrid select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font: inherit;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.adminMenuFormGrid textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.adminMenuFullWidth {
+    grid-column: 1 / -1;
+}
+
+.adminMenuFormButtons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.adminMenuFormButtons button:last-child {
+    background-color: #e8e5dd;
+    color: #34382E;
+}
+
+.adminMenuFormButtons button:last-child:hover {
+    background-color: #d9d5ca;
+}
+
+.adminMenuList {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.adminMenuCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: white;
+    padding: 1.5rem;
+    border: 1px solid #e8e5dd;
+    border-radius: 8px;
+}
+
+.adminMenuCardInfo h3 {
+    color: #292820;
+    margin: 0 0 0.5rem;
+    font-family: Georgia, serif;
+}
+
+.adminMenuCardInfo p {
+    color: #777;
+    margin: 0.5rem 0;
+}
+
+.adminMenuCardInfo strong {
+    display: block;
+    color: #34382E;
+    margin: 0.8rem 0;
+}
+
+.availableStatus,
+.unavailableStatus {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.availableStatus {
+    background-color: #e1eee2;
+    color: #34543b;
+}
+
+.unavailableStatus {
+    background-color: #f5e1df;
+    color: #8b3933;
+}
+
+.adminMenuCardActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.adminMenuCardActions button {
+    padding: 0.65rem 0.9rem;
+    border: none;
+    background-color: #34382E;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.adminMenuCardActions button:hover {
+    background-color: #4b5142;
+}
+
+.adminMenuCardActions button:last-child {
+    background-color: #f0e3df;
+    color: #8b3933;
+}
+
+.adminMenuCardActions button:last-child:hover {
+    background-color: #e8d2cc;
+}
+
+@media (max-width: 700px) {
+    .adminMenuHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adminMenuFormGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .adminMenuFullWidth {
+        grid-column: auto;
+    }
+
+    .adminMenuCard {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .adminMenuCardActions {
+        width: 100%;
+    }
+}
