@@ -1,4 +1,3 @@
-
 import express from "express";
 import pool from "../config/db.js";
 import { isAuthenticated, isAdmin } from "../middleware/auth.js";
